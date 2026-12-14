@@ -1,23 +1,339 @@
-/* 情報デザインの改善前教材：意図的に装飾をほとんど付けていません。 */
+* {
+  box-sizing: border-box;
+}
+
 body {
   font-family: Arial, sans-serif;
   margin: 20px;
-  background: white;
-  color: black;
+  background: #eef7fc;
+  color: #263746;
 }
-.app { max-width: 650px; }
-.app-header { display: flex; align-items: center; gap: 8px; }
-.app-icon { width: 32px; height: 32px; }
-h1 { font-size: 24px; }
-h2 { font-size: 18px; margin-bottom: 4px; }
-.todo-form { margin: 20px 0; }
-.todo-form label { display: block; margin-bottom: 4px; }
-.form-row { display: flex; gap: 4px; }
-.form-row input { width: 230px; max-width: 65%; }
-.section-heading { margin-top: 24px; }
-.todo-list { padding-left: 22px; }
-.todo-item { margin: 10px 0; }
-.todo-text { display: inline-block; vertical-align: middle; max-width: 72%; overflow-wrap: anywhere; }
-.completed .todo-text { text-decoration: line-through; }
-.delete-button { margin-left: 8px; }
-footer { margin-top: 32px; font-size: 12px; }
+
+.app {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.app-icon {
+  width: 36px;
+  height: 36px;
+}
+
+h1 {
+  font-size: 26px;
+  color: #347ca5;
+}
+
+h2 {
+  font-size: 18px;
+  margin-top: 0;
+  margin-bottom: 14px;
+  color: #347ca5;
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 235px;
+  gap: 18px;
+  align-items: start;
+}
+
+.form-section,
+.calendar-section,
+.todo-section {
+  background: white;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(60, 110, 140, 0.08);
+}
+
+.todo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.todo-form label {
+  font-size: 14px;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+input,
+select {
+  font: inherit;
+  border: 1px solid #c7dce8;
+  border-radius: 6px;
+  padding: 9px;
+  background: white;
+  color: #263746;
+}
+
+.todo-form button,
+.calendar-header button {
+  border: none;
+  border-radius: 6px;
+  background: #62a9d2;
+  color: white;
+  padding: 9px 16px;
+  cursor: pointer;
+}
+
+.todo-form button {
+  margin-top: 8px;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+.calendar-section {
+  padding: 14px;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.calendar-header h3 {
+  font-size: 15px;
+  margin: 0;
+}
+
+.calendar-header button {
+  padding: 3px 10px;
+  font-size: 18px;
+}
+
+.calendar-weekdays,
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+}
+
+.calendar-weekdays span {
+  font-size: 11px;
+  font-weight: bold;
+  padding: 5px 0;
+  color: #587487;
+}
+
+.calendar-day {
+  min-height: 34px;
+  border: 1px solid #edf2f5;
+  padding: 3px 1px;
+  font-size: 11px;
+}
+
+.calendar-day.blank {
+  background: #f8fbfd;
+}
+
+.calendar-day.today {
+  background: #e4f3fc;
+  border: 1px solid #62a9d2;
+  border-radius: 4px;
+}
+
+.day-number {
+  display: block;
+}
+
+.calendar-markers {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  min-height: 6px;
+  margin-top: 2px;
+  flex-wrap: wrap;
+}
+
+.calendar-dot,
+.legend-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 9px;
+  margin-top: 12px;
+  font-size: 10px;
+}
+
+.calendar-legend span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* カテゴリーごとの色 */
+.test {
+  background-color: #4285d4;
+}
+
+.quiz {
+  background-color: #9b72cf;
+}
+
+.assignment {
+  background-color: #f0a34a;
+}
+
+.club {
+  background-color: #55a879;
+}
+
+.other {
+  background-color: #9aa5ad;
+}
+
+.todo-section {
+  margin-top: 20px;
+}
+
+.section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.section-heading h2 {
+  margin: 0 auto 0 0;
+}
+
+.section-heading label {
+  font-size: 13px;
+}
+
+.section-heading select {
+  padding: 6px;
+  font-size: 13px;
+}
+
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 4px;
+  border-bottom: 1px solid #e6eef3;
+}
+
+.todo-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.todo-text {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.todo-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+.category-label {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 10px;
+  color: white;
+  font-size: 11px;
+}
+
+.todo-date-label {
+  color: #687d8a;
+}
+
+.completed .todo-text {
+  text-decoration: line-through;
+  color: #9aa5ad;
+}
+
+.delete-button {
+  border: none;
+  border-radius: 5px;
+  background: #e7a0a0;
+  color: white;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.empty-message {
+  color: #8495a0;
+  font-size: 14px;
+}
+
+.deadline-notice {
+  background: #fff4e5;
+  border-left: 4px solid #efa94f;
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.deadline-notice ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+footer {
+  margin-top: 24px;
+  font-size: 12px;
+  color: #8495a0;
+  text-align: center;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  body {
+    margin: 12px;
+  }
+
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .calendar-section {
+    max-width: 300px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+  }
+}

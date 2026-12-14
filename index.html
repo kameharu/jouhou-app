@@ -10,25 +10,87 @@
 <body>
   <main class="app">
     <header class="app-header">
-      <img class="app-icon" src="image/notebook.svg" alt="メモ帳">
+      <img class="app-icon" src="image/todo.svg" alt="ToDoアイコン">
       <h1>ToDo</h1>
     </header>
 
-    <form id="todo-form" class="todo-form">
-      <label for="todo-input">やること</label>
-      <div class="form-row">
-        <input id="todo-input" type="text" maxlength="100" required>
-        <button type="submit">追加</button>
-      </div>
-    </form>
+    <section id="deadline-notice" class="deadline-notice" hidden></section>
+
+    <div class="workspace-grid">
+      <section class="form-section">
+        <h2>新しいToDoを追加</h2>
+
+        <form id="todo-form" class="todo-form">
+          <label for="todo-input">やること</label>
+          <input id="todo-input" type="text" maxlength="100" required
+                 placeholder="やることを入力">
+
+          <label for="todo-category">カテゴリー</label>
+          <select id="todo-category">
+            <option value="テスト">テスト</option>
+            <option value="小テスト">小テスト</option>
+            <option value="課題">課題</option>
+            <option value="部活">部活</option>
+            <option value="その他">その他</option>
+          </select>
+
+          <label for="todo-date">期限</label>
+          <input id="todo-date" type="date">
+
+          <button type="submit">追加</button>
+        </form>
+      </section>
+
+      <section class="calendar-section">
+        <h2>カレンダー</h2>
+
+        <div class="calendar-header">
+          <button id="prev-month" type="button" aria-label="前の月">‹</button>
+          <h3 id="calendar-month"></h3>
+          <button id="next-month" type="button" aria-label="次の月">›</button>
+        </div>
+
+        <div class="calendar-weekdays">
+          <span>日</span>
+          <span>月</span>
+          <span>火</span>
+          <span>水</span>
+          <span>木</span>
+          <span>金</span>
+          <span>土</span>
+        </div>
+
+        <div id="calendar-grid" class="calendar-grid"></div>
+
+        <div class="calendar-legend">
+          <span><i class="legend-dot test"></i>テスト</span>
+          <span><i class="legend-dot quiz"></i>小テスト</span>
+          <span><i class="legend-dot assignment"></i>課題</span>
+          <span><i class="legend-dot club"></i>部活</span>
+          <span><i class="legend-dot other"></i>その他</span>
+        </div>
+      </section>
+    </div>
 
     <section class="todo-section" aria-labelledby="todo-heading">
       <div class="section-heading">
-        <h2 id="todo-heading">一覧</h2>
+        <h2 id="todo-heading">ToDo一覧</h2>
+
+        <label for="category-filter">カテゴリーで絞り込み</label>
+        <select id="category-filter">
+          <option value="すべて">すべて</option>
+          <option value="テスト">テスト</option>
+          <option value="小テスト">小テスト</option>
+          <option value="課題">課題</option>
+          <option value="部活">部活</option>
+          <option value="その他">その他</option>
+        </select>
       </div>
+
       <ul id="todo-list" class="todo-list"></ul>
       <p id="empty-message" class="empty-message">ToDoはありません。</p>
     </section>
+
     <footer>データはこのブラウザに保存されます。</footer>
   </main>
 </body>
